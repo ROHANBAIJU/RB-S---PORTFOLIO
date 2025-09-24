@@ -1,0 +1,1483 @@
+--- FILE: src/app/blue/page.tsx ---
+(paste code here)
+"use client"
+
+import * as React from "react"
+import { DockBar } from "@/components/blue/dock-bar"
+import { PanelManager } from "@/components/blue/panel-manager"
+import type { DockItem, PanelKey } from "@/components/blue/types"
+import { AboutIcon, ProjectsIcon, ExperienceIcon, ContactIcon } from "@/components/blue/icons"
+import { AboutPanel } from "@/components/blue/panels/about-panel"
+import { ProjectsPanel } from "@/components/blue/panels/projects-panel"
+import { ExperiencePanel } from "@/components/blue/panels/experience-panel"
+import { ContactPanel } from "@/components/blue/panels/contact-panel"
+
+const items: DockItem[] = [
+  { key: "about", label: "About", icon: AboutIcon },
+  { key: "projects", label: "Projects", icon: ProjectsIcon },
+  { key: "experience", label: "Experience", icon: ExperienceIcon },
+  { key: "contact", label: "Contact", icon: ContactIcon },
+]
+
+export default function BluePage() {
+  const [active, setActive] = React.useState<PanelKey>("about")
+
+  // Number shortcuts 1-4 to switch panels
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "1") setActive("about")
+      if (e.key === "2") setActive("projects")
+      if (e.key === "3") setActive("experience")
+      if (e.key === "4") setActive("contact")
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [])
+
+  return (
+    <main className="flex h-dvh flex-col bg-black text-white">
+      <div className="min-h-0 flex-1">
+        <PanelManager active={active}>
+          <AboutPanel />
+          <ProjectsPanel />
+          <ExperiencePanel />
+          <ContactPanel />
+        </PanelManager>
+      </div>
+
+      <div className="sticky bottom-4 z-10 flex w-full justify-center px-4">
+        <div className="w-full max-w-xl">
+          <DockBar items={items} active={active} onSelect={setActive} />
+          <p className="mt-2 text-center text-xs text-white/50">Tip: Press 1–4 to switch panels</p>
+        </div>
+      </div>
+    </main>
+  )
+}
+
+
+
+
+
+
+
+--- FILE: src/app/red/page.tsx ---
+(paste code here)
+export default function RedPage() {
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center bg-black text-white">
+      <h1 className="text-3xl font-semibold">Red Pill</h1>
+      <p className="mt-2 text-white/70">Immersive 3D experience (coming next).</p>
+      <a className="mt-6 underline decoration-white/40 underline-offset-4 hover:decoration-white" href="/">
+        Go back
+      </a>
+    </main>
+  )
+}
+
+
+
+
+
+--- FILE: src/app/globals.css ---
+(paste code here)
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+
+
+
+
+--- FILE: src/app/layout.tsx ---
+(paste code here)
+import type { Metadata } from 'next'
+import { GeistSans } from 'geist/font/sans'
+import { GeistMono } from 'geist/font/mono'
+import { Analytics } from '@vercel/analytics/next'
+import './globals.css'
+
+export const metadata: Metadata = {
+  title: 'v0 App',
+  description: 'Created with v0',
+  generator: 'v0.app',
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en">
+      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
+        {children}
+        <Analytics />
+      </body>
+    </html>
+  )
+}
+
+
+
+
+
+
+
+--- FILE: src/app/page.tsx ---
+(paste code here)
+"use client"
+
+import { useState } from "react"
+import { useRouter } from "next/navigation"
+import { AnimatePresence } from "framer-motion"
+import { BlastTransition } from "@/components/blast-transition"
+import { PillChoice } from "@/components/pill-choice"
+import { FullscreenSection } from "@/components/fullscreen-section"
+
+export default function HomePage() {
+  const router = useRouter()
+  const [blast, setBlast] = useState<{ color: "blue" | "red" | null }>({ color: null })
+
+  const handleChoose = (choice: "blue" | "red") => {
+    setBlast({ color: choice })
+  }
+
+  const handleBlastComplete = () => {
+    if (blast.color === "blue") router.push("/blue")
+    if (blast.color === "red") router.push("/red")
+  }
+
+  return (
+    <main className="h-screen w-full overflow-y-scroll snap-y snap-mandatory bg-black text-white">
+      {/* Welcome */}
+      <FullscreenSection id="welcome" className="bg-black text-white">
+        <div className="mx-auto max-w-xl px-6 text-center">
+          <p className="text-sm uppercase tracking-[0.3em] text-white/70">Hi there...</p>
+          <h1 className="mt-4 text-pretty text-4xl font-semibold leading-tight md:text-6xl">
+            {"Welcome to my world of code, design, and interaction."}
+          </h1>
+          <p className="mt-4 text-balance text-base text-white/70 md:text-lg">
+            {"Scroll to continue and choose your journey."}
+          </p>
+          <div aria-hidden className="mt-10 animate-bounce text-white/60">
+            ↓
+          </div>
+        </div>
+      </FullscreenSection>
+
+      {/* Choice */}
+      <FullscreenSection id="choose" className="bg-black text-white flex items-center justify-center">
+        <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-8 px-6 text-center">
+          <h2 className="text-pretty text-2xl font-semibold md:text-4xl">Choose your path</h2>
+          <p className="max-w-prose text-white/70">
+            Blue Pill for a curated, polished experience. Red Pill for an immersive, exploratory 3D world.
+          </p>
+          <PillChoice onChoose={handleChoose} />
+        </div>
+      </FullscreenSection>
+
+      {/* Cinematic blast overlays */}
+      <AnimatePresence>
+        {blast.color && <BlastTransition color={blast.color} onComplete={handleBlastComplete} />}
+      </AnimatePresence>
+    </main>
+  )
+}
+
+
+
+
+
+--- FILE: src/components/blue/panels/about-panel.tsx ---
+(paste code here)
+"use client"
+
+import { SlidingPanel } from "../panel-manager"
+
+export function AboutPanel() {
+  return (
+    <SlidingPanel panelKey="about" title="About">
+      <p className="leading-relaxed text-white/90">
+        I’m a product-focused developer crafting interactive experiences and performant interfaces. This curated path
+        presents my work in focused panels with clear navigation.
+      </p>
+    </SlidingPanel>
+  )
+}
+
+
+
+
+
+
+--- FILE: src/components/blue/panels/contact-panel.tsx ---
+(paste code here)
+"use client"
+
+import { SlidingPanel } from "../panel-manager"
+
+export function ContactPanel() {
+  return (
+    <SlidingPanel panelKey="contact" title="Contact">
+      <form className="grid max-w-xl gap-4">
+        <label className="grid gap-1">
+          <span className="text-sm text-white/80">Email</span>
+          <input
+            type="email"
+            className="rounded-md border border-white/10 bg-white/5 px-3 py-2 text-white placeholder:text-white/40"
+            placeholder="you@example.com"
+          />
+        </label>
+        <label className="grid gap-1">
+          <span className="text-sm text-white/80">Message</span>
+          <textarea
+            rows={4}
+            className="rounded-md border border-white/10 bg-white/5 px-3 py-2 text-white placeholder:text-white/40"
+            placeholder="Say hello..."
+          />
+        </label>
+        <button
+          type="button"
+          className="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        >
+          Send
+        </button>
+      </form>
+    </SlidingPanel>
+  )
+}
+
+
+
+
+
+
+
+
+--- FILE: src/components/blue/panels/experience-panel.tsx ---
+(paste code here)
+"use client"
+
+import { SlidingPanel } from "../panel-manager"
+
+export function ExperiencePanel() {
+  return (
+    <SlidingPanel panelKey="experience" title="Experience">
+      <div className="space-y-4">
+        <div className="rounded-lg border border-white/10 p-4">
+          <h3 className="font-medium text-white">Company X</h3>
+          <p className="text-sm leading-relaxed text-white/70">Senior Frontend Engineer · 2022–Present</p>
+        </div>
+        <div className="rounded-lg border border-white/10 p-4">
+          <h3 className="font-medium text-white">Company Y</h3>
+          <p className="text-sm leading-relaxed text-white/70">Product Engineer · 2019–2022</p>
+        </div>
+      </div>
+    </SlidingPanel>
+  )
+}
+
+
+
+
+
+
+
+
+--- FILE: src/components/blue/panels/projects-panel.tsx ---
+(paste code here)
+"use client"
+
+import { SlidingPanel } from "../panel-manager"
+import type React from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+  type MotionValue,
+} from "framer-motion"
+
+export function ProjectsPanel() {
+  // Configuration
+  const MAX_ROTATE = 10 // degrees for 3D tilt
+  const HOVER_SCALE = 1.04 // scale on hover
+  const SPRING = { stiffness: 260, damping: 28, mass: 0.6 }
+  const [cols, setCols] = useState(1)
+  const reduceMotion = useReducedMotion()
+
+  // Determine column count by breakpoint (mobile:1, md:2, lg+:3)
+  useEffect(() => {
+    const calc = () => {
+      const w = window.innerWidth
+      if (w >= 1024) return setCols(3)
+      if (w >= 768) return setCols(2)
+      return setCols(1)
+    }
+    calc()
+    window.addEventListener("resize", calc)
+    return () => window.removeEventListener("resize", calc)
+  }, [])
+
+  // Example data (replace with real content later)
+  type Project = {
+    id: string
+    title: string
+    date: string
+    aspect: "square" | "video" | "landscape" | "portrait"
+  }
+
+  const projects: Project[] = useMemo(
+    () => [
+      { id: "p1", title: "AI Email Assistant", date: "2024", aspect: "video" },
+      { id: "p2", title: "Realtime Chat", date: "2024", aspect: "square" },
+      { id: "p3", title: "3D Product Viewer", date: "2023", aspect: "landscape" },
+      { id: "p4", title: "Analytics Dashboard", date: "2023", aspect: "portrait" },
+      { id: "p5", title: "Portfolio Engine", date: "2022", aspect: "landscape" },
+      { id: "p6", title: "Design System", date: "2022", aspect: "video" },
+      { id: "p7", title: "E‑commerce Concept", date: "2021", aspect: "square" },
+      { id: "p8", title: "Landing Generator", date: "2021", aspect: "portrait" },
+    ],
+    [],
+  )
+
+  // Group by year for progress bar ticks/snaps
+  const years = useMemo(
+    () => Array.from(new Set(projects.map((p) => p.date))).sort((a, b) => Number(a) - Number(b)),
+    [projects],
+  )
+  const snaps = useMemo(() => {
+    if (years.length <= 1) return [0, 1]
+    return years.map((_, i) => (years.length - 1 === 0 ? 0 : i / (years.length - 1)))
+  }, [years])
+
+  // Distribute projects into columns (round-robin) for a responsive masonry feel
+  const columns = useMemo(() => {
+    const arr: Project[][] = Array.from({ length: cols }, () => [])
+    projects.forEach((p, i) => arr[i % cols].push(p))
+    return arr
+  }, [projects, cols])
+
+  // Scroll tracking for parallax and progress
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
+  // Track the scroll progress of the content inside our right-side scroll container
+  // The "offset" maps 0 to when the content top reaches the container top, and 1 to when content bottom reaches container bottom.
+  const { scrollYProgress } = useScroll({
+    container: scrollRef,
+    target: contentRef,
+    offset: ["start start", "end end"],
+  })
+
+  // Magnetic snap logic: snap the indicator to the nearest tick using a spring
+  const nearestSnap = useTransform(scrollYProgress, (v) => {
+    // Find nearest value from snaps array
+    let nearest = snaps[0]
+    let minDist = Math.abs(v - nearest)
+    for (let i = 1; i < snaps.length; i++) {
+      const d = Math.abs(v - snaps[i])
+      if (d < minDist) {
+        minDist = d
+        nearest = snaps[i]
+      }
+    }
+    return nearest
+  })
+  const indicatorProgress = useSpring(nearestSnap, { stiffness: 300, damping: 30, mass: 0.6 })
+
+  // Map indicator progress to percentage for vertical translation
+  const indicatorY = useTransform(indicatorProgress, [0, 1], ["0%", "100%"])
+
+  // Helper: return an aspect class that varies card height to create a masonry pattern
+  const aspectClass = (a: Project["aspect"]) => {
+    switch (a) {
+      case "video":
+        return "aspect-video"
+      case "square":
+        return "aspect-square"
+      case "portrait":
+        return "aspect-[3/4]"
+      default:
+        return "aspect-[4/3]" // landscape
+    }
+  }
+
+  // Column component with per-column parallax
+  function Column({
+    idx,
+    children,
+  }: {
+    idx: number
+    children: React.ReactNode
+  }) {
+    // Center column moves faster for depth; outers slower
+    const speeds = cols === 1 ? [30] : cols === 2 ? [20, 30] : [15, 35, 15]
+    const s = speeds[Math.min(idx, speeds.length - 1)]
+    // Cards subtly move opposite near the start and with the scroll near the end to create depth
+    const y = useTransform(scrollYProgress, [0, 1], [-s, s])
+    return (
+      <motion.div style={{ y }} className="flex flex-col gap-6">
+        {children}
+      </motion.div>
+    )
+  }
+
+  // 3D Tilt Card
+  function ProjectCard({ p }: { p: Project }) {
+    const cardRef = useRef<HTMLDivElement>(null)
+    const rx = useMotionValue(0)
+    const ry = useMotionValue(0)
+    const scale = useMotionValue(1)
+
+    const rxSpring = useSpring(rx, SPRING)
+    const rySpring = useSpring(ry, SPRING)
+    const scaleSpring = useSpring(scale, SPRING)
+
+    const onMove: React.MouseEventHandler<HTMLDivElement> = (e) => {
+      if (reduceMotion) return
+      const el = cardRef.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const px = (e.clientX - rect.left) / rect.width // 0..1
+      const py = (e.clientY - rect.top) / rect.height // 0..1
+      // Map pointer to rotations: tilt towards cursor
+      rx.set((0.5 - py) * MAX_ROTATE)
+      ry.set((px - 0.5) * MAX_ROTATE)
+      scale.set(HOVER_SCALE)
+    }
+    const onLeave = () => {
+      rx.set(0)
+      ry.set(0)
+      scale.set(1)
+    }
+
+    return (
+      <div
+        className="group relative"
+        style={{ perspective: 800 }} // Adds depth for 3D tilt
+      >
+        <motion.div
+          ref={cardRef}
+          onMouseMove={onMove}
+          onMouseLeave={onLeave}
+          style={{
+            rotateX: reduceMotion ? 0 : (rxSpring as unknown as MotionValue<number>),
+            rotateY: reduceMotion ? 0 : (rySpring as unknown as MotionValue<number>),
+            scale: reduceMotion ? 1 : (scaleSpring as unknown as MotionValue<number>),
+            transformStyle: "preserve-3d",
+          }}
+          className="rounded-xl border border-white/10 bg-black/40 p-3 shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm transition-colors hover:border-white/20"
+        >
+          <div className={["w-full overflow-hidden rounded-lg bg-white/5", aspectClass(p.aspect)].join(" ")}>
+            {/* Placeholder media. Replace with <Image/> or video as needed. */}
+            <div className="flex h-full w-full items-center justify-center text-xs text-white/60">
+              /placeholder.svg?height=240&width=400&query=project%20preview
+            </div>
+          </div>
+          <div className="mt-3 flex items-center justify-between">
+            <h3 className="text-sm font-medium text-white">{p.title}</h3>
+            <span className="text-xs text-white/60">{p.date}</span>
+          </div>
+        </motion.div>
+      </div>
+    )
+  }
+
+  return (
+    <SlidingPanel panelKey="projects" title="Projects">
+      <div className="relative flex items-start gap-6">
+        {/* Sticky magnetic progress bar on the left */}
+        <aside className="sticky left-0 top-0 hidden h-[calc(100dvh-8rem)] w-12 shrink-0 sm:flex">
+          <div className="mx-auto my-6 flex h-full flex-col items-center">
+            <div className="relative h-full w-1 rounded-full bg-white/10">
+              {/* Year ticks */}
+              {years.map((y, i) => {
+                const top = years.length > 1 ? (i / (years.length - 1)) * 100 : 0
+                return (
+                  <div
+                    key={y}
+                    className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/30"
+                    style={{ top: `${top}%` }}
+                    aria-hidden="true"
+                    title={y}
+                  />
+                )
+              })}
+              {/* Magnetic indicator */}
+              <motion.div
+                className="absolute left-1/2 h-8 w-2 -translate-x-1/2 rounded-full bg-blue-500"
+                style={{ top: indicatorY }}
+                aria-label="Scroll progress indicator"
+              />
+            </div>
+            <div className="mt-2 flex flex-col items-center gap-1">
+              {years.map((y) => (
+                <span key={y} className="text-[10px] font-medium text-white/60">
+                  {y}
+                </span>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        {/* Scrollable content area on the right */}
+        <div ref={scrollRef} className="max-h-[calc(100dvh-8rem)] min-h-[60vh] w-full flex-1 overflow-y-auto pr-2">
+          <div ref={contentRef} className="mx-auto w-full max-w-6xl">
+            {/* Masonry via manual columns, each with its own parallax */}
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {columns.map((col, idx) => (
+                <Column key={idx} idx={idx}>
+                  {col.map((p) => (
+                    <ProjectCard key={p.id} p={p} />
+                  ))}
+                </Column>
+              ))}
+            </div>
+            {/* Extra spacer to allow observable scroll movement */}
+            <div className="h-16" />
+          </div>
+        </div>
+      </div>
+    </SlidingPanel>
+  )
+}
+
+
+
+
+
+
+--- FILE: src/components/blue/dock-bar.tsx ---
+(paste code here)
+"use client"
+
+import * as React from "react"
+import { motion, useReducedMotion, useSpring } from "framer-motion"
+import type { DockItem, PanelKey } from "./types"
+
+type DockBarProps = {
+  items: DockItem[]
+  active: PanelKey
+  onSelect: (key: PanelKey) => void
+}
+
+export function DockBar({ items, active, onSelect }: DockBarProps) {
+  const prefersReducedMotion = useReducedMotion()
+
+  const [hoveredKey, setHoveredKey] = React.useState<PanelKey | null>(null)
+
+  // keep "train" effect spring
+  const containerRef = React.useRef<HTMLDivElement | null>(null)
+  const trackX = useSpring(0, { stiffness: 160, damping: 18, mass: 0.2 })
+
+  // sizing + effects
+  const base = 44
+  const HOVER_SCALE = 1.9
+  const SELECTED_SCALE = 1
+  const maxShift = 56
+
+  return (
+    <nav aria-label="Primary sections" className="pointer-events-auto w-full">
+      <div
+        ref={containerRef}
+        onMouseMove={(e) => {
+          const rect = (e.currentTarget as HTMLDivElement).getBoundingClientRect()
+          const x = e.clientX - rect.left
+          if (!prefersReducedMotion) {
+            const center = rect.width / 2
+            const norm = Math.max(-1, Math.min(1, (x - center) / center)) // -1..1
+            trackX.set(norm * maxShift)
+          }
+        }}
+        onMouseLeave={() => {
+          setHoveredKey(null)
+          trackX.set(0)
+        }}
+        className="mx-auto flex w-full max-w-xl items-end justify-center overflow-hidden gap-6 rounded-2xl bg-black/50 px-6 py-3 backdrop-blur supports-[backdrop-filter]:bg-black/40"
+        role="toolbar"
+        aria-roledescription="Dock"
+      >
+        <motion.div
+          className="flex items-end justify-center gap-8 will-change-transform"
+          style={{ x: prefersReducedMotion ? 0 : trackX }}
+        >
+          {items.map((item) => (
+            <DockButton
+              key={item.key}
+              item={item}
+              isActive={active === item.key}
+              onClick={() => onSelect(item.key)}
+              base={base}
+              hoveredKey={hoveredKey}
+              setHoveredKey={setHoveredKey}
+              prefersReducedMotion={prefersReducedMotion}
+              hoverScale={HOVER_SCALE}
+              selectedScale={SELECTED_SCALE}
+            />
+          ))}
+        </motion.div>
+      </div>
+    </nav>
+  )
+}
+
+type DockButtonProps = {
+  item: DockItem
+  isActive: boolean
+  onClick: () => void
+  base: number
+  hoveredKey: PanelKey | null
+  setHoveredKey: (k: PanelKey | null) => void
+  prefersReducedMotion: boolean
+  hoverScale: number
+  selectedScale: number
+}
+
+function DockButton({
+  item,
+  isActive,
+  onClick,
+  base,
+  hoveredKey,
+  setHoveredKey,
+  prefersReducedMotion,
+  hoverScale,
+  selectedScale,
+}: DockButtonProps) {
+  const scale = prefersReducedMotion ? 1 : hoveredKey === item.key ? hoverScale : 1
+
+  return (
+    <div className="flex flex-col items-center gap-1">
+      {isActive ? (
+        <span aria-live="polite" className="text-xs text-blue-400">
+          {item.label}
+        </span>
+      ) : (
+        <span className="sr-only">{item.label}</span>
+      )}
+
+      <motion.button
+        type="button"
+        onClick={onClick}
+        onMouseEnter={() => setHoveredKey(item.key)}
+        onMouseLeave={() => setHoveredKey(null)}
+        onFocus={() => setHoveredKey(item.key)}
+        onBlur={() => setHoveredKey(null)}
+        aria-label={item.label}
+        aria-pressed={isActive}
+        className="group relative inline-flex items-center justify-center rounded-xl ring-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        style={{ width: base, height: base }}
+        initial={false}
+        animate={{
+          scale,
+          y: prefersReducedMotion ? 0 : (scale - 1) * -8,
+        }}
+        transition={{ type: "spring", stiffness: 260, damping: 22 }}
+      >
+        <motion.span
+          className={[
+            "flex h-full w-full items-center justify-center rounded-xl",
+            isActive ? "bg-blue-600/20" : "bg-white/5 group-hover:bg-white/10",
+          ].join(" ")}
+          layout
+        >
+          {React.createElement(item.icon, {
+            className: ["h-6 w-6", isActive ? "text-blue-500" : "text-white"].join(" "),
+          })}
+        </motion.span>
+
+        {/* active indicator dot */}
+        <span
+          aria-hidden="true"
+          className={["absolute -bottom-2 h-1 w-1 rounded-full", isActive ? "bg-blue-500" : "bg-white/40"].join(" ")}
+        />
+      </motion.button>
+    </div>
+  )
+}
+
+
+
+
+
+
+
+
+--- FILE: src/components/blue/icons.tsx ---
+(paste code here)
+type IconProps = { className?: string }
+
+// Simple, crisp outline icons to avoid extra deps
+export function AboutIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="7" r="3.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M5 20.5c0-3.59 3.134-6.5 7-6.5s7 2.91 7 6.5" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
+export function ProjectsIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3.5" y="4.5" width="17" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="3.5" y="13.5" width="17" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 7h8M8 16h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function ExperienceIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3.5" y="7.5" width="17" height="11" rx="2" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M9 7.5V6.5a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v1" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M3.5 12h17" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
+export function ContactIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M4 7l7.2 5.4a1 1 0 0 0 1.6 0L20 7" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
+
+
+
+
+
+--- FILE: src/components/blue/panel-manager.tsx ---
+(paste code here)
+"use client"
+
+import * as React from "react"
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import type { PanelKey } from "./types"
+
+type PanelManagerProps = {
+  active: PanelKey
+  children: React.ReactNode
+}
+
+export function PanelManager({ active, children }: PanelManagerProps) {
+  const prefersReducedMotion = useReducedMotion()
+  return (
+    <div className="relative h-full w-full overflow-hidden">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={active}
+          className="absolute inset-0"
+          initial={{ x: prefersReducedMotion ? 0 : "100%" }}
+          animate={{ x: 0 }}
+          exit={{ x: prefersReducedMotion ? 0 : "100%" }}
+          transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 220, damping: 26 }}
+        >
+          {React.Children.toArray(children).find((child: any) => child?.props?.panelKey === active)}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  )
+}
+
+type SlidingPanelProps = {
+  panelKey: PanelKey
+  title: string
+  children: React.ReactNode
+}
+
+export function SlidingPanel({ children, title }: SlidingPanelProps) {
+  return (
+    <section role="region" aria-label={title} className="flex h-full w-full flex-col overflow-hidden bg-black/40">
+      <header className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+        <h2 className="text-pretty text-lg font-semibold text-white">{title}</h2>
+      </header>
+      <div className="min-h-0 flex-1 overflow-auto px-4 py-4">{children}</div>
+    </section>
+  )
+}
+
+
+
+
+
+
+--- FILE: src/components/blue/types.ts ---
+(paste code here)
+import type React from "react"
+
+export type PanelKey = "about" | "projects" | "experience" | "contact"
+
+export type DockItem = {
+  key: PanelKey
+  label: string
+  icon: React.ComponentType<{ className?: string }>
+}
+
+
+
+
+
+
+--- FILE: src/components/ui/blast-transition.tsx ---
+(paste code here)
+"use client"
+
+import { motion } from "framer-motion"
+import { useEffect } from "react"
+
+export function BlastTransition({
+  color,
+  onComplete,
+}: {
+  color: "blue" | "red"
+  onComplete: () => void
+}) {
+  // Duration tuned to feel snappy but cinematic
+  const duration = 0.6
+  const colorClass = color === "blue" ? "bg-blue-600" : "bg-red-600"
+
+  // As a fallback, ensure we navigate even if animation events fail
+  useEffect(() => {
+    const id = setTimeout(onComplete, duration * 1000 + 100)
+    return () => clearTimeout(id)
+  }, [onComplete])
+
+  return (
+    <motion.div
+      className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      aria-hidden
+    >
+      <motion.div
+        className={`h-24 w-24 rounded-full ${colorClass}`}
+        initial={{ scale: 0 }}
+        animate={{ scale: 50 }}
+        transition={{ type: "tween", ease: "easeInOut", duration }}
+        onAnimationComplete={onComplete}
+      />
+    </motion.div>
+  )
+}
+
+
+
+
+
+
+
+
+--- FILE: src/components/ui/fullscreen-section.tsx ---
+(paste code here)
+import { cn } from "@/lib/utils"
+import type { PropsWithChildren } from "react"
+
+export function FullscreenSection({ id, className, children }: PropsWithChildren<{ id?: string; className?: string }>) {
+  return (
+    <section
+      id={id}
+      className={cn("snap-start h-screen w-full flex items-center justify-center", className)}
+      role="region"
+      aria-labelledby={id ? `${id}-title` : undefined}
+    >
+      {children}
+    </section>
+  )
+}
+
+
+
+
+
+
+
+
+
+
+--- FILE: src/components/ui/pill-choice.tsx ---
+(paste code here)
+"use client"
+
+import { motion } from "framer-motion"
+
+type PillChoiceProps = {
+  onChoose: (choice: "blue" | "red") => void
+}
+
+export function PillChoice({ onChoose }: PillChoiceProps) {
+  return (
+    <div className="flex items-center justify-center gap-6 md:gap-10">
+      <PillButton
+        label="Blue Pill"
+        color="blue"
+        onClick={() => onChoose("blue")}
+        ariaLabel="Choose the Blue Pill for a curated experience"
+      />
+      <PillButton
+        label="Red Pill"
+        color="red"
+        onClick={() => onChoose("red")}
+        ariaLabel="Choose the Red Pill for an immersive 3D experience"
+      />
+    </div>
+  )
+}
+
+function PillButton({
+  label,
+  color,
+  onClick,
+  ariaLabel,
+}: {
+  label: string
+  color: "blue" | "red"
+  onClick: () => void
+  ariaLabel: string
+}) {
+  const colorClasses =
+    color === "blue"
+      ? "bg-blue-600 hover:bg-blue-500 focus-visible:ring-blue-400"
+      : "bg-red-600 hover:bg-red-500 focus-visible:ring-red-400"
+
+  return (
+    <motion.button
+      whileHover={{ scale: 1.06 }}
+      whileTap={{ scale: 0.98 }}
+      onClick={onClick}
+      aria-label={ariaLabel}
+      className={`relative inline-flex items-center justify-center rounded-full px-8 py-3 text-base font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${colorClasses}`}
+    >
+      {/* Simple “capsule” pill look */}
+      <span className="pointer-events-none">{label}</span>
+    </motion.button>
+  )
+}
+
+
+
+
+
+
+
+
+
+--- FILE: src/components/ui/theme-provider.tsx ---
+(paste code here)
+'use client'
+
+import * as React from 'react'
+import {
+  ThemeProvider as NextThemesProvider,
+  type ThemeProviderProps,
+} from 'next-themes'
+
+export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
+  return <NextThemesProvider {...props}>{children}</NextThemesProvider>
+}
+
+
+
+
+--- FILE: src/hooks/use-mobile.ts ---
+(paste code here)
+import * as React from "react"
+
+const MOBILE_BREAKPOINT = 768
+
+export function useIsMobile() {
+  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)
+
+  React.useEffect(() => {
+    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
+    const onChange = () => {
+      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    }
+    mql.addEventListener("change", onChange)
+    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    return () => mql.removeEventListener("change", onChange)
+  }, [])
+
+  return !!isMobile
+}
+
+
+
+
+
+--- FILE: src/hooks/use-toast.ts ---
+(paste code here)
+"use client"
+
+// Inspired by react-hot-toast library
+import * as React from "react"
+
+import type {
+  ToastActionElement,
+  ToastProps,
+} from "@/components/ui/toast"
+
+const TOAST_LIMIT = 1
+const TOAST_REMOVE_DELAY = 1000000
+
+type ToasterToast = ToastProps & {
+  id: string
+  title?: React.ReactNode
+  description?: React.ReactNode
+  action?: ToastActionElement
+}
+
+const actionTypes = {
+  ADD_TOAST: "ADD_TOAST",
+  UPDATE_TOAST: "UPDATE_TOAST",
+  DISMISS_TOAST: "DISMISS_TOAST",
+  REMOVE_TOAST: "REMOVE_TOAST",
+} as const
+
+let count = 0
+
+function genId() {
+  count = (count + 1) % Number.MAX_SAFE_INTEGER
+  return count.toString()
+}
+
+type ActionType = typeof actionTypes
+
+type Action =
+  | {
+      type: ActionType["ADD_TOAST"]
+      toast: ToasterToast
+    }
+  | {
+      type: ActionType["UPDATE_TOAST"]
+      toast: Partial<ToasterToast>
+    }
+  | {
+      type: ActionType["DISMISS_TOAST"]
+      toastId?: ToasterToast["id"]
+    }
+  | {
+      type: ActionType["REMOVE_TOAST"]
+      toastId?: ToasterToast["id"]
+    }
+
+interface State {
+  toasts: ToasterToast[]
+}
+
+const toastTimeouts = new Map<string, ReturnType<typeof setTimeout>>()
+
+const addToRemoveQueue = (toastId: string) => {
+  if (toastTimeouts.has(toastId)) {
+    return
+  }
+
+  const timeout = setTimeout(() => {
+    toastTimeouts.delete(toastId)
+    dispatch({
+      type: "REMOVE_TOAST",
+      toastId: toastId,
+    })
+  }, TOAST_REMOVE_DELAY)
+
+  toastTimeouts.set(toastId, timeout)
+}
+
+export const reducer = (state: State, action: Action): State => {
+  switch (action.type) {
+    case "ADD_TOAST":
+      return {
+        ...state,
+        toasts: [action.toast, ...state.toasts].slice(0, TOAST_LIMIT),
+      }
+
+    case "UPDATE_TOAST":
+      return {
+        ...state,
+        toasts: state.toasts.map((t) =>
+          t.id === action.toast.id ? { ...t, ...action.toast } : t
+        ),
+      }
+
+    case "DISMISS_TOAST": {
+      const { toastId } = action
+
+      // ! Side effects ! - This could be extracted into a dismissToast() action,
+      // but I'll keep it here for simplicity
+      if (toastId) {
+        addToRemoveQueue(toastId)
+      } else {
+        state.toasts.forEach((toast) => {
+          addToRemoveQueue(toast.id)
+        })
+      }
+
+      return {
+        ...state,
+        toasts: state.toasts.map((t) =>
+          t.id === toastId || toastId === undefined
+            ? {
+                ...t,
+                open: false,
+              }
+            : t
+        ),
+      }
+    }
+    case "REMOVE_TOAST":
+      if (action.toastId === undefined) {
+        return {
+          ...state,
+          toasts: [],
+        }
+      }
+      return {
+        ...state,
+        toasts: state.toasts.filter((t) => t.id !== action.toastId),
+      }
+  }
+}
+
+const listeners: Array<(state: State) => void> = []
+
+let memoryState: State = { toasts: [] }
+
+function dispatch(action: Action) {
+  memoryState = reducer(memoryState, action)
+  listeners.forEach((listener) => {
+    listener(memoryState)
+  })
+}
+
+type Toast = Omit<ToasterToast, "id">
+
+function toast({ ...props }: Toast) {
+  const id = genId()
+
+  const update = (props: ToasterToast) =>
+    dispatch({
+      type: "UPDATE_TOAST",
+      toast: { ...props, id },
+    })
+  const dismiss = () => dispatch({ type: "DISMISS_TOAST", toastId: id })
+
+  dispatch({
+    type: "ADD_TOAST",
+    toast: {
+      ...props,
+      id,
+      open: true,
+      onOpenChange: (open) => {
+        if (!open) dismiss()
+      },
+    },
+  })
+
+  return {
+    id: id,
+    dismiss,
+    update,
+  }
+}
+
+function useToast() {
+  const [state, setState] = React.useState<State>(memoryState)
+
+  React.useEffect(() => {
+    listeners.push(setState)
+    return () => {
+      const index = listeners.indexOf(setState)
+      if (index > -1) {
+        listeners.splice(index, 1)
+      }
+    }
+  }, [state])
+
+  return {
+    ...state,
+    toast,
+    dismiss: (toastId?: string) => dispatch({ type: "DISMISS_TOAST", toastId }),
+  }
+}
+
+export { useToast, toast }
+
+
+
+
+
+
+
+
+
+
+--- FILE: src/lib/utils.ts ---
+(paste code here)
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+
+
+--- FILE: styles/globals.css ---
+(Note: You have two globals.css files. Please include this one as well)
+(paste code here)
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
